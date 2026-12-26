@@ -31,7 +31,7 @@ jobs:
           client = app.test_client()
           checks = {
               "/": (200, "Password Safety Hub"),
-              "/learn": (200, "Learn"),
+              "/learn": (200, "Password Safety Guidelines"),
               "/robots.txt": (200, "User-agent: *"),
               "/sitemap.xml": (200, "https://password-safety-hub.onrender.com/"),
           }
