@@ -1,0 +1,51 @@
+name: Site validation
+
+on:
+  push:
+    branches:
+      - site-audit-fixes
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q app.py
+
+      - name: Test Flask routes
+        run: |
+          python - <<'PY'
+          from app import app
+
+          client = app.test_client()
+          checks = {
+              "/": (200, "Password Safety Hub"),
+              "/learn": (200, "Learn"),
+              "/robots.txt": (200, "User-agent: *"),
+              "/sitemap.xml": (200, "https://password-safety-hub.onrender.com/"),
+          }
+
+          for path, (expected_status, expected_text) in checks.items():
+              response = client.get(path)
+              body = response.get_data(as_text=True)
+              assert response.status_code == expected_status, (path, response.status_code)
+              assert expected_text in body, (path, expected_text)
+              print(f"PASS {path}: HTTP {response.status_code}")
+
+          assert "Disallow: /" not in client.get("/robots.txt").get_data(as_text=True)
+          print("PASS robots.txt allows crawling")
+          PY
+
+      - name: Check JavaScript syntax
+        run: node --check static/tester.js
