@@ -151,25 +151,25 @@
             barWidth = '25%';
             barColor = 'var(--strength-weak)';
             badgeClass = 'weak';
-            explanation = 'Weak: This password is too short or predictable and can be quickly guessed by automated tools.';
+            explanation = 'This sample is short or contains a pattern this basic checker flags. Use a longer, unique password or passphrase.';
         } else if (len < 12 || varietyCount < 2 || hasObviousPattern) {
             level = 'Fair';
             barWidth = '50%';
             barColor = 'var(--strength-fair)';
             badgeClass = 'fair';
-            explanation = 'Fair: Moderately complex, but adding more length or distinct words will make it significantly safer.';
+            explanation = 'This sample meets some basic checks, but this tool cannot measure real-world password security. Prioritize length and uniqueness.';
         } else if (len < 15 || varietyCount < 3) {
             level = 'Strong';
             barWidth = '75%';
             barColor = 'var(--strength-strong)';
             badgeClass = 'strong';
-            explanation = 'Strong: Good length and variety. Resistant to typical automated guessing attacks.';
+            explanation = 'This sample passes more of this tool’s simple checks. That does not mean it is resistant to real-world attacks.';
         } else {
             level = 'Very Strong';
             barWidth = '100%';
             barColor = 'var(--strength-very-strong)';
             badgeClass = 'very-strong';
-            explanation = 'Very Strong: Excellent security. Long combinations are exponentially harder to crack.';
+            explanation = 'This sample passes the tool’s simple checks, but the result is not a security guarantee or a cracking-time estimate.';
         }
 
         // Constructive Suggestions (encouraging, non-shaming)
@@ -177,18 +177,6 @@
 
         if (len < 15) {
             suggestions.push('Aim for at least 15 characters, or combine multiple unrelated words into a memorable passphrase.');
-        }
-
-        if (!upper) {
-            suggestions.push('Add uppercase letters to increase variation.');
-        }
-
-        if (!number) {
-            suggestions.push('Include numbers to expand character variety.');
-        }
-
-        if (!symbol) {
-            suggestions.push('Include special characters (e.g., !, @, #, $, %) for extra defense.');
         }
 
         if (hasObviousPattern) {
@@ -203,14 +191,22 @@
         meterBarFill.style.backgroundColor = barColor;
         meterBarFill.parentElement.setAttribute('aria-valuenow', barWidth.replace('%', ''));
 
-        strengthExplanation.textContent = explanation;
+        strengthExplanation.textContent = explanation + ' This is a simple educational heuristic, not an entropy calculation, breach check, or attack simulation.';
 
         if (suggestions.length > 0) {
-            suggestionsBox.innerHTML = suggestions
-                .map(tip => `<div class="suggestion-item"><span>${tip}</span></div>`)
-                .join('');
+            suggestionsBox.replaceChildren(...suggestions.map((tip) => {
+                const item = document.createElement('div');
+                item.className = 'suggestion-item';
+                const text = document.createElement('span');
+                text.textContent = tip;
+                item.appendChild(text);
+                return item;
+            }));
         } else {
-            suggestionsBox.innerHTML = '<div class="suggestion-item"><span>Great combination! This password demonstrates strong password safety principles.</span></div>';
+            const item = document.createElement('div');
+            item.className = 'suggestion-item';
+            item.textContent = 'No obvious pattern was detected by these basic checks. Still use a unique password and a trusted password manager.';
+            suggestionsBox.replaceChildren(item);
         }
     }
 
