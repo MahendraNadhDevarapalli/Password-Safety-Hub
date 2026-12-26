@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="Rk1evv4PR-oN2sL-uUOJlRV1V7Mfo35n6Ca9wQywqDs" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Safety Hub</title>
+
+    <meta name="description" content="Password Safety Hub helps you learn password security, test password strength, and create stronger passwords to stay safe online.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+
+    <link rel="icon" type="image/png" href="static/images/logo.png">
+    <link rel="apple-touch-icon" href="static/images/logo.png">
+
+    <link rel="stylesheet" href="static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="page-container">
+        <!-- Main Home Hero Screen -->
+        <section id="homeHero" class="hero-section">
+            <div class="hero-grid">
+                <!-- Left Side: Existing Logo -->
+                <div class="hero-left">
+                    <img 
+                        src="static/images/logo.png" 
+                        alt="Password Safety Hub Logo" 
+                        class="site-logo" 
+                        id="siteLogo"
+                        
+                    >
+                </div>
+
+                <!-- Right Side: Website Information -->
+                <div class="hero-right">
+                    <h1 class="hero-title">Password Safety Hub</h1>
+                    
+                    <p class="hero-description">
+                        Learn password safety, test password strength, and build stronger passwords.
+                    </p>
+
+                    <div class="feature-labels">
+                        <span class="feature-label">Learn</span>
+                        <span class="feature-label">Password Tester</span>
+                        <span class="feature-label">Password Builder</span>
+                    </div>
+
+                    <div class="hero-quotes">
+                        <p class="hero-quote">&ldquo;Your password is the key to your digital world.&rdquo;</p>
+                        <p class="hero-quote">&ldquo;Think before you type. Protect before you connect.&rdquo;</p>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="learn.html" class="btn btn-outline">Learn</a>
+                        <button type="button" id="openTesterBtn" class="btn btn-primary">Test Your Password</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Your Password Section (Initially Hidden) -->
+        <section id="testerSection" class="tester-section hidden" aria-hidden="true">
+            <div class="tester-card">
+                <div class="tester-header">
+                    <h2 class="tester-title">Test Your Password</h2>
+                    <p class="tester-description">Check an estimated password strength privately in your browser.</p>
+                </div>
+
+                <div class="tester-body">
+                    <!-- Password Input Field -->
+                    <div class="form-group">
+                        <label for="samplePasswordInput" class="input-label">Sample Password</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="samplePasswordInput" 
+                                class="password-input" 
+                                placeholder="Enter a sample password" 
+                                autocomplete="off" 
+                                spellcheck="false"
+                            >
+                            <button type="button" id="togglePasswordBtn" class="toggle-btn" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <!-- Strength Indicator & Meter -->
+                    <div class="meter-wrapper">
+                        <div class="meter-status-row">
+                            <span class="meter-caption">Estimated Strength:</span>
+                            <span id="strengthIndicator" class="strength-badge empty">Awaiting Input</span>
+                        </div>
+                        <div class="meter-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div id="meterBarFill" class="meter-bar-fill"></div>
+                        </div>
+                        <p id="strengthExplanation" class="strength-explanation">
+                            Type a sample password above to see an educational strength estimate.
+                        </p>
+                    </div>
+
+                    <!-- Constructive Suggestions -->
+                    <div id="suggestionsBox" class="suggestions-box"></div>
+
+                    <!-- Educational Notice -->
+                    <p class="tester-note">
+                        This is an educational estimate calculated solely inside your browser. Passwords are never sent, stored, or checked against leaked-password databases.
+                    </p>
+
+                    <!-- Tester Actions -->
+                    <div class="tester-actions">
+                        <button type="button" id="clearTesterBtn" class="btn btn-secondary">Clear</button>
+                        <button type="button" id="backToHomeFromTesterBtn" class="btn btn-outline">Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript logic -->
+    <script src="static/tester.js"></script>
+</body>
+</html>
