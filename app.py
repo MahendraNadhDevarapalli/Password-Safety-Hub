@@ -22,6 +22,19 @@ Allow: /
     return Response(content, mimetype="text/plain")
 
 
+
+# Sitemap for search engines
+@app.route("/sitemap.xml")
+def sitemap():
+    content = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://password-safety-hub.onrender.com/</loc></url>
+  <url><loc>https://password-safety-hub.onrender.com/learn</loc></url>
+</urlset>
+"""
+    return Response(content, mimetype="application/xml")
+
+
 # Home page
 @app.route("/")
 def home():
