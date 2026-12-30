@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://password-safety-hub-static.onrender.com/sitemap.xml
